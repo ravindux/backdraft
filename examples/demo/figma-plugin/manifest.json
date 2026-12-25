@@ -1,0 +1,15 @@
+{
+  "name": "Harbour Clay to frames",
+  "id": "harbour-clay-to-frames",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ]
+  }
+}

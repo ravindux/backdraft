@@ -1,0 +1,17 @@
+{
+  "Mobile 390": {
+    "Header": 64,
+    "Hero": 520,
+    "Classes": 496,
+    "Book": 334,
+    "Footer": 84
+  },
+  "Mobile 390 / Menu open": {},
+  "Desktop 1280": {
+    "Header": 64,
+    "Hero": 600,
+    "Classes": 334,
+    "Book": 266,
+    "Footer": 84
+  }
+}

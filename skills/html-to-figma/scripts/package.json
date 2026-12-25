@@ -1,0 +1,11 @@
+{
+  "name": "html-to-figma-scripts",
+  "private": true,
+  "license": "MIT",
+  "dependencies": {
+    "@figma/plugin-typings": "1.143.0",
+    "acorn": "8.19.2",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3"
+  }
+}

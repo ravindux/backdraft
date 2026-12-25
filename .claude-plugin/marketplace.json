@@ -1,0 +1,13 @@
+{
+  "name": "html-to-figma",
+  "owner": { "name": "html-to-figma contributors" },
+  "metadata": { "description": "Rebuild coded HTML pages as editable Figma frames." },
+  "plugins": [
+    {
+      "name": "html-to-figma",
+      "source": "./",
+      "description": "Turns a coded HTML page into a Figma development plugin that rebuilds it as editable frames.",
+      "category": "design"
+    }
+  ]
+}

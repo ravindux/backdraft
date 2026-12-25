@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Clay · Pottery classes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="#">Harbour Clay</a>
+  <nav class="nav"><a href="#classes">Classes</a><a href="#visit">Visit</a></nav>
+  <button class="menu-button" type="button" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+</header>
+<main>
+  <section class="hero">
+    <img src="assets/studio.jpg" alt="">
+    <div class="hero-text">
+      <p class="label">Open studio</p>
+      <h1>Make a bowl by&nbsp;Sunday</h1>
+      <p>Two evenings at the wheel, clay and firing included.</p>
+      <a class="button" href="#book">Book a class</a>
+    </div>
+  </section>
+  <section class="classes" id="classes">
+    <h2>Classes this month</h2>
+    <ul>
+      <li><h3>First bowl</h3><p>For beginners. <strong>Six places</strong> per evening.</p><span>€60</span></li>
+      <li><h3>Glazing</h3><p>Bring a fired piece and try three glazes.</p><span>€35</span></li>
+    </ul>
+  </section>
+  <section class="book" id="book">
+    <h2>Get the dates</h2>
+    <form>
+      <label>Email<input type="email" placeholder="you@example.com"></label>
+      <button class="button" type="button">Send me the dates</button>
+    </form>
+  </section>
+</main>
+<footer id="visit">Harbour Clay is an invented studio for this demo.</footer>
+<dialog class="menu">
+  <div class="menu-top"><span class="logo">Harbour Clay</span></div>
+  <a href="#classes">Classes</a>
+  <a href="#visit">Visit</a>
+</dialog>
+<script>
+document.querySelector('.menu-button').addEventListener('click', () => document.querySelector('.menu').showModal());
+</script>
+</body>
+</html>

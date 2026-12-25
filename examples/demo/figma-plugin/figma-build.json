@@ -1,0 +1,22 @@
+{
+  "name": "Harbour Clay",
+  "page": "../index.html",
+  "fonts": [
+    { "family": "Inter", "style": "Regular" },
+    { "family": "Inter", "style": "Medium" }
+  ],
+  "colours": {
+    "ink": "#22302e",
+    "ink-60": "#64706d",
+    "line": "#d5dcd9",
+    "mist": "#eef2f0",
+    "kiln": "#b3401f",
+    "white": "#ffffff"
+  },
+  "images": { "studio": "../assets/studio.jpg" },
+  "frames": [
+    { "name": "Mobile 390", "width": 390, "height": 844, "sections": { "Header": ".header", "Hero": ".hero", "Classes": ".classes", "Book": ".book", "Footer": "footer" } },
+    { "name": "Mobile 390 / Menu open", "width": 390, "height": 844, "selector": ".menu", "steps": [{ "click": ".menu-button" }] },
+    { "name": "Desktop 1280", "width": 1280, "height": 800, "sections": { "Header": ".header", "Hero": ".hero", "Classes": ".classes", "Book": ".book", "Footer": "footer" } }
+  ]
+}
