@@ -136,7 +136,9 @@ module.exports = (PROPS, opt) => {
       s.alignContent = 'flex-start';
       s.columnGap = (horizontal ? gap : other) + 'px';
       s.rowGap = (horizontal ? other : gap) + 'px';
-      s.padding = [n.paddingTop, n.paddingRight, n.paddingBottom, n.paddingLeft].map((v) => v + 'px').join(' ');
+      // As seen in a real file: new auto layout frames count strokes on top of the padding unless this is switched off.
+      const edge = n.strokesIncludedInLayout && n.strokes.length ? [n.strokeTopWeight, n.strokeRightWeight, n.strokeBottomWeight, n.strokeLeftWeight] : [0, 0, 0, 0];
+      s.padding = [n.paddingTop, n.paddingRight, n.paddingBottom, n.paddingLeft].map((v, i) => v + edge[i] + 'px').join(' ');
       s.justifyContent = main[n.primaryAxisAlignItems];
       s.alignItems = n.counterAxisAlignItems === 'BASELINE' ? 'baseline' : main[n.counterAxisAlignItems];
     }
@@ -171,7 +173,7 @@ module.exports = (PROPS, opt) => {
     type, el, id: '1:' + id++, name: type, removed: false, parent: null, children: [], visible: true, opacity: 1, x: 0, y: 0, fixedW: 100, fixedH: 100, sizeH: 'FIXED', sizeV: 'FIXED',
     minWidth: null, maxWidth: null, minHeight: null, maxHeight: null,
     layoutMode: 'NONE', layoutWrap: 'NO_WRAP', layoutPositioning: 'AUTO', itemSpacing: 0, counterAxisSpacing: 0, primaryAxisAlignItems: 'MIN', counterAxisAlignItems: 'MIN',
-    paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0, clipsContent: true, constraints: { horizontal: 'MIN', vertical: 'MIN' },
+    paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0, clipsContent: true, strokesIncludedInLayout: true, constraints: { horizontal: 'MIN', vertical: 'MIN' },
     fills: type === 'FRAME' || type === 'COMPONENT' ? [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }] : [], strokes: [], effects: [], strokeAlign: 'INSIDE',
     strokeWeight: 1, strokeTopWeight: 1, strokeRightWeight: 1, strokeBottomWeight: 1, strokeLeftWeight: 1,
     cornerRadius: 0, topLeftRadius: 0, topRightRadius: 0, bottomRightRadius: 0, bottomLeftRadius: 0, description: '',
@@ -315,7 +317,7 @@ module.exports = (PROPS, opt) => {
         if (k === 'fills' || k === 'strokes') checkPaints(v);
         if (k === 'effects') v.forEach((e) => { if (e.type !== 'DROP_SHADOW') err('mock lacks effect ' + e.type); checkColour(e.color, true); if (!e.blendMode || !('visible' in e)) err('a shadow needs visible and blendMode'); });
         if (k === 'layoutPositioning' && v === 'ABSOLUTE' && !auto(parentOf(n))) err('ABSOLUTE needs an auto layout parent');
-        if (/^(primaryAxisAlignItems|counterAxisAlignItems|itemSpacing|counterAxisSpacing|layoutWrap|padding.*)$/.test(k) && !auto(n)) err(`set layoutMode before ${k}`);
+        if (/^(primaryAxisAlignItems|counterAxisAlignItems|itemSpacing|counterAxisSpacing|layoutWrap|strokesIncludedInLayout|padding.*)$/.test(k) && !auto(n)) err(`set layoutMode before ${k}`);
         if (/^(padding|corner|topL|topR|bottomL|bottomR)/.test(k) && v < 0) err(`${k} cannot be negative`);
         if (k === 'layoutWrap' && v === 'WRAP' && n.layoutMode !== 'HORIZONTAL') err('only horizontal frames can wrap');
         if (n.type === 'TEXT' && k === 'fontName') needFont(v);

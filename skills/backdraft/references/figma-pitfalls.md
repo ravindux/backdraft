@@ -12,7 +12,7 @@ The helpers in `plugin-base.js` already deal with most of these. Read this befor
 - Side by side with equal height, where the text decides the height: build the text side first, read its `height`, and give that number to the other side.
 
 ## Borders and spacing
-- A CSS border takes up space, an inside stroke does not. Add the border to the padding: border 1 and padding 16 become 17.
+- A CSS border takes up space. Add it to the padding: border 1 and padding 16 become 17. For this, `strokesIncludedInLayout` must be `false`, or Figma counts the border twice. The helpers set it; set it yourself, after `layoutMode`, on frames you create without them.
 - Margins do not exist. Use the gap, or a wrapping frame with padding if the gaps differ.
 - `justify-content: space-between` maps to `SPACE_BETWEEN`. Often it is steadier to let one child fill.
 - Overlapping borders (`margin-left: -1px`) become a gap of -1.

@@ -1,5 +1,5 @@
 /* ---------- Shared base (Backdraft). The page itself is built further down, in buildBoards(). ---------- */
-// CSS borders take up space and Figma strokes do not, so paddings must include the border ("1 + 11").
+// CSS borders take up space. Strokes are kept out of the layout here, so paddings must include the border ("1 + 11").
 // Keep the syntax to ES2017: Figma's sandbox rejects some newer syntax.
 
 const RUN_KEY = 'backdraft-run';
@@ -54,6 +54,7 @@ function setUp(node, name, o) {
   node.fills = o.fill ? [paint(o.fill, o.fillOpacity)] : [];
   node.clipsContent = false;
   node.layoutMode = o.dir || 'VERTICAL';
+  node.strokesIncludedInLayout = false; // otherwise the border is added to a padding that already includes it
   const pad = o.pad || [0, 0, 0, 0];
   node.paddingTop = pad[0];
   node.paddingRight = pad[1];
@@ -241,6 +242,7 @@ function combine(sheet, name, variants) {
   set.name = name;
   set.fills = [];
   set.layoutMode = 'VERTICAL';
+  set.strokesIncludedInLayout = false;
   set.itemSpacing = 24;
   set.paddingTop = set.paddingRight = set.paddingBottom = set.paddingLeft = 24;
   set.layoutSizingHorizontal = 'HUG';
