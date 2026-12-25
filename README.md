@@ -29,17 +29,62 @@ New frames appear to the right of what is on the page. Nothing existing is chang
 
 ## Figma to code
 
-Ask, for example:
+### 1. Import the reader, once
 
-> Build this Figma design as a web page.
+Ask Claude:
 
-1. The first time, Claude puts the reader in `~/backdraft-reader`. In Figma: **Plugins → Development → Import plugin from manifest…** and choose `manifest.json` in that folder.
-2. Select your frames, for example mobile and desktop. Run **Backdraft Reader**, click **Read frames**, then **Save file**.
-3. Tell Claude where the file is.
+> Set up the Backdraft Reader.
 
-The file holds the layers, texts, images, icons, variables and a picture of each frame. The reader changes nothing in Figma and has no network access. Claude then compares the finished page with those pictures in Chrome.
+Claude puts a small Figma plugin in `~/backdraft-reader`. In the Figma desktop app: **Plugins → Development → Import plugin from manifest…** and choose `manifest.json` in that folder.
 
-You need edit access to the Figma file. Fonts are named but not included. Prototype links, animations and video are not read.
+### 2. Save your frames to a file
+
+1. Select one or more frames, for example the mobile and desktop version of a page.
+2. Run **Plugins → Development → Backdraft Reader**.
+3. Click **Read frames**, then **Save file**. You get a file such as `backdraft-mobile-390.json`.
+
+The file holds the layers, texts, images, icons, variables and a picture of each frame. The reader changes nothing in Figma and has no network access.
+
+### 3. Let Claude read the file
+
+If it is in your Downloads folder, ask:
+
+> Build the Figma frames I just saved as a web page.
+
+Claude takes the newest `backdraft-*.json` there. For a file somewhere else, give the path:
+
+> Read ~/Desktop/backdraft-mobile-390.json and build it with the components in this project.
+
+You can also ask about a design without building it:
+
+> Read the Figma frames I just saved and list the colours, fonts and spacing.
+
+After building, Claude compares the page with the pictures from Figma in Chrome and tells you what differs.
+
+### Read a file without Claude
+
+From a copy of this repository:
+
+```
+node skills/backdraft-read/scripts/read.js ~/Downloads/backdraft-mobile-390.json --out design
+```
+
+The `design` folder then contains:
+
+| File | Content |
+|---|---|
+| `design.md` | Every visible layer with its size, layout, colours and text |
+| `tokens.json` | The variables in use, with a value for each mode |
+| `frames/` | A picture of each frame |
+| `images/`, `icons/` | Original images, and icons as SVG |
+| `tree.json` | The full layer data |
+
+### Good to know
+
+- You need edit access to the Figma file. With view access, duplicate it to your drafts first, if the owner allows it.
+- After changes in Figma, save the frames again. The file does not update itself.
+- The file contains your design's texts and images, so think before you commit or share it.
+- Fonts are named but not included. Prototype links, animations and video are not read.
 
 ## What is checked before you get it
 
