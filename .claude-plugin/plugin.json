@@ -1,6 +1,6 @@
 {
   "name": "backdraft",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Turns a coded HTML page into a Figma development plugin that rebuilds it as editable frames, with auto layout, components and colour variables. Also reads Figma frames from a saved file and builds code from them. Works without the Figma MCP server.",
   "author": { "name": "Backdraft contributors" },
   "license": "MIT",
