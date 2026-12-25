@@ -1,6 +1,6 @@
 ---
 name: backdraft
-description: Backdraft turns HTML into Figma. Rebuild a coded HTML page or prototype as editable Figma frames by writing a local Figma development plugin (manifest.json and code.js) that the user imports in the Figma desktop app. Use when someone wants an HTML page, prototype or website in Figma as real layers with auto layout, components and colour variables, especially without the Figma MCP server or after its call limit is reached. Not for turning Figma designs into code.
+description: Backdraft turns HTML into Figma. Rebuild a coded HTML page or prototype as editable Figma frames by writing a local Figma development plugin (manifest.json and code.js) that the user imports in the Figma desktop app. Use when someone wants an HTML page, prototype or website in Figma as real layers with auto layout, components and colour variables, especially without the Figma MCP server or after its call limit is reached. For the other direction, Figma designs to code, use the backdraft-read skill.
 ---
 
 # Backdraft: HTML to editable Figma frames

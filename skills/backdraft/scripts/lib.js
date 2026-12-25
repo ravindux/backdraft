@@ -67,4 +67,10 @@ async function openFrame(browser, config, frame) {
   return page;
 }
 
-module.exports = { DEPS, dep, launch, loadConfig, openFrame };
+// Picture of one element. Scrolled states must not be scrolled again by the screenshot.
+async function shoot(page, selector) {
+  const clip = await page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height, fits: r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth }; }, selector);
+  return clip.fits ? page.screenshot({ clip, animations: 'disabled', caret: 'hide' }) : page.locator(selector).first().screenshot({ animations: 'disabled', caret: 'hide' });
+}
+
+module.exports = { DEPS, dep, launch, loadConfig, openFrame, shoot };

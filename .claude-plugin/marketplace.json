@@ -1,12 +1,12 @@
 {
   "name": "backdraft",
   "owner": { "name": "Backdraft contributors" },
-  "metadata": { "description": "Rebuild coded HTML pages as editable Figma frames." },
+  "metadata": { "description": "Rebuild coded HTML pages as editable Figma frames, and Figma frames as code." },
   "plugins": [
     {
       "name": "backdraft",
       "source": "./",
-      "description": "Turns a coded HTML page into a Figma development plugin that rebuilds it as editable frames.",
+      "description": "Turns a coded HTML page into a Figma development plugin that rebuilds it as editable frames, and builds code from Figma frames saved to a file.",
       "category": "design"
     }
   ]

@@ -1,8 +1,8 @@
 // node test.js <figma-build.json> [--code other/code.js] [--out folder] [--all]
 // Runs code.js against the mock and compares every frame with the prototype in Chrome.
 const fs = require('fs'), os = require('os'), path = require('path');
-const { DEPS, launch, loadConfig, openFrame } = require('./lib.js');
-const extract = require('./extract.js'), mock = require('./figma-mock.js');
+const { DEPS, launch, loadConfig, openFrame, shoot } = require('./lib.js');
+const extract = require('./extract.js'), mock = require('./figma-mock.js'), pixelDiff = require('./pixel-diff.js');
 
 const args = process.argv.slice(2);
 const option = (name) => { const i = args.indexOf(name); return i < 0 ? null : args.splice(i, 2)[1]; };
@@ -69,46 +69,6 @@ function compare(frame, a, b) {
   check(near(a.w, b.w) && near(a.h, b.h), `${frame.name}: ${a.w.toFixed(1)}x${a.h.toFixed(1)} px`, [`plugin ${b.w.toFixed(1)}x${b.h.toFixed(1)}`]);
 }
 
-// Share of pixels that clearly differ. Writes a picture that marks them.
-const pixelDiff = async ([one, two, text]) => {
-  const load = async (s) => { const i = new Image(); i.src = 'data:image/png;base64,' + s; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height); };
-  const a = await load(one), b = await load(two), w = Math.min(a.width, b.width), h = Math.min(a.height, b.height);
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  const g = c.getContext('2d'), out = g.createImageData(w, h);
-  let n = 0;
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    const p = (y * a.width + x) * 4, q = (y * b.width + x) * 4, r = (y * w + x) * 4;
-    const hit = [0, 1, 2].some((k) => Math.abs(a.data[p + k] - b.data[q + k]) > 40);
-    if (hit) n++;
-    for (let k = 0; k < 3; k++) out.data[r + k] = hit ? [230, 0, 80][k] : 200 + a.data[p + k] * 0.2;
-    out.data[r + 3] = 255;
-  }
-  g.putImageData(out, 0, 0);
-  // Average colour of small tiles: finds soft differences, such as a weaker overlay or shadow.
-  // Tiles with text are left out: a shift of less than a pixel changes them, and text is compared separately.
-  const tile = 16;
-  let worst = { by: 0, x: 0, y: 0 }, tiles = 0;
-  g.strokeStyle = '#06f';
-  for (let ty = 0; ty < h; ty += tile) for (let tx = 0; tx < w; tx += tile) {
-    const x2 = Math.min(w, tx + tile), y2 = Math.min(h, ty + tile);
-    if (text.some((t) => t.x < x2 + 2 && t.r > tx - 2 && t.y - t.h / 2 < y2 && t.y + t.h / 2 > ty)) continue;
-    const difference = (dx, dy) => {
-      const sum = [0, 0, 0];
-      for (let y = ty; y < y2; y++) for (let x = tx; x < x2; x++) {
-        const p = (y * a.width + x) * 4, q = (Math.min(h - 1, Math.max(0, y + dy)) * b.width + Math.min(w - 1, Math.max(0, x + dx))) * 4;
-        for (let k = 0; k < 3; k++) sum[k] += a.data[p + k] - b.data[q + k];
-      }
-      return Math.max(...sum.map(Math.abs)) / ((x2 - tx) * (y2 - ty));
-    };
-    let by = difference(0, 0);
-    // An edge may land on the next pixel when a position is not a whole number.
-    if (by > 5) for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1]) by = Math.min(by, difference(dx, dy));
-    if (by > 5) { tiles++; g.strokeRect(tx + 0.5, ty + 0.5, tile - 1, tile - 1); }
-    if (by > worst.by) worst = { by, x: tx, y: ty };
-  }
-  return { share: 100 * n / (w * h), tiles, worst, picture: c.toDataURL().split(',')[1] };
-};
-
 async function compareFrames(browser, config, props, code, out) {
   const page = await openMock(browser, config, props);
   const said = await runPlugin(page, code);
@@ -142,9 +102,7 @@ async function compareFrames(browser, config, props, code, out) {
     const node = await page.evaluateHandle((name) => M.page.children.find((n) => n.name === name).el, frame.name);
     const b = await alone(() => page.evaluate(`(${extract})(M.page.children.find((n) => n.name === ${JSON.stringify(frame.name)}).el)`));
     compare(frame, a, b);
-    // Scrolled states must not be scrolled again by the screenshot.
-    const clip = await proto.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height, fits: r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth }; }, selector);
-    const one = clip.fits ? await proto.screenshot({ clip, animations: 'disabled', caret: 'hide' }) : await proto.locator(selector).first().screenshot({ animations: 'disabled', caret: 'hide' });
+    const one = await shoot(proto, selector);
     const two = await alone(() => node.asElement().screenshot());
     const diff = await proto.evaluate(pixelDiff, [one.toString('base64'), two.toString('base64'), a.lines.concat(b.lines)]);
     const file = `${String(index + 1).padStart(2, '0')}-${frame.name.replace(/[^\w]+/g, '-')}`;

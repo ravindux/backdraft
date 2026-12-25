@@ -1,0 +1,53 @@
+<style>
+  body { margin: 0; padding: 16px; font: 12px/18px Inter, system-ui, sans-serif; color: var(--figma-color-text); background: var(--figma-color-bg); display: flex; flex-direction: column; gap: 12px; height: 100vh; box-sizing: border-box; }
+  #status { font-weight: 600; }
+  #list { flex: 1; overflow: auto; margin: 0; padding: 0; list-style: none; color: var(--figma-color-text-secondary); overflow-wrap: anywhere; }
+  button { height: 32px; border: 0; border-radius: 6px; font: inherit; font-weight: 600; background: var(--figma-color-bg-brand); color: var(--figma-color-text-onbrand); }
+  button:disabled { background: var(--figma-color-bg-disabled); color: var(--figma-color-text-disabled); }
+  button:focus-visible { outline: 2px solid var(--figma-color-border-selected); outline-offset: 2px; }
+</style>
+<div id="status" role="status">Loading</div>
+<ul id="list"></ul>
+<button id="go" disabled>Read frames</button>
+<script>
+  const status = document.getElementById('status'), list = document.getElementById('list'), go = document.getElementById('go');
+  let file = null; // { name, json } once the frames have been read
+  const send = (type) => parent.postMessage({ pluginMessage: { type } }, '*');
+  const show = (text, items) => {
+    status.textContent = text;
+    list.replaceChildren(...items.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
+  };
+  const button = (label, enabled) => { go.textContent = label; go.disabled = !enabled; };
+
+  go.onclick = () => {
+    if (!file) { button('Reading', false); send('read'); return; }
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([file.json], { type: 'application/json' }));
+    link.download = file.name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+    status.textContent = 'Give the saved file to Claude: ' + file.name;
+  };
+
+  onmessage = (event) => {
+    const m = event.data.pluginMessage;
+    if (!m) return;
+    if (m.type === 'selection') {
+      file = null;
+      if (m.names.length) show(m.names.length === 1 ? '1 frame selected' : m.names.length + ' frames selected', m.names);
+      else show('Select one or more frames on the page.', []);
+      button('Read frames', m.names.length > 0);
+    }
+    if (m.type === 'progress') show(m.text, []);
+    if (m.type === 'failed') { show('Reading failed', [m.text]); button('Try again', true); }
+    if (m.type === 'done') {
+      const plain = m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'frames';
+      file = { name: 'backdraft-' + plain + '.json', json: m.json };
+      show(m.warnings.length ? 'Ready, but not everything could be read' : 'Ready to save', m.warnings);
+      button('Save file', true);
+    }
+  };
+  send('ready');
+</script>
