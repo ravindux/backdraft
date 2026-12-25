@@ -1,6 +1,6 @@
-# HTML to Figma
+# Backdraft
 
-A Claude Code plugin that rebuilds a coded HTML page as editable Figma frames.
+**HTML to editable Figma frames.** Backdraft is a Claude Code plugin that rebuilds a coded HTML page as editable Figma frames.
 
 Claude measures your page in Chrome and writes a small Figma plugin for it. You import that plugin in the Figma desktop app and run it. You get auto layout, named layers, editable text, components and colour variables. It needs no Figma MCP server and no paid Figma plan.
 
@@ -9,8 +9,8 @@ Claude measures your page in Chrome and writes a small Figma plugin for it. You 
 In Claude Code:
 
 ```
-/plugin marketplace add ravindux/html-to-figma
-/plugin install html-to-figma@html-to-figma
+/plugin marketplace add ravindux/backdraft
+/plugin install backdraft@backdraft
 ```
 
 You also need [Node](https://nodejs.org) 18 or newer, Google Chrome and the Figma desktop app.
@@ -40,7 +40,7 @@ This is not a test in Figma itself. Look over line breaks, photo crops and gradi
 
 ## What it installs
 
-The first use installs four npm packages (Playwright, Figma's typings, TypeScript, Acorn) in `~/.cache/html-to-figma`. Your project gets only the `figma-plugin` folder. Figma plugins made with this have no network access.
+The first use installs four npm packages (Playwright, Figma's typings, TypeScript, Acorn) in `~/.cache/backdraft`. Your project gets only the `figma-plugin` folder. Figma plugins made with this have no network access.
 
 ## Example
 

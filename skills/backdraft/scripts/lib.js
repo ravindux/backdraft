@@ -2,7 +2,7 @@
 const fs = require('fs'), os = require('os'), path = require('path');
 const { pathToFileURL } = require('url');
 
-const DEPS = process.env.HTML_TO_FIGMA_DEPS || path.join(os.homedir(), '.cache', 'html-to-figma');
+const DEPS = process.env.BACKDRAFT_DEPS || path.join(os.homedir(), '.cache', 'backdraft');
 
 function dep(name) {
   const dir = path.join(DEPS, 'node_modules', name);

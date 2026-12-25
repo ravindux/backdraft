@@ -1,4 +1,4 @@
-// Installs the script dependencies once, in ~/.cache/html-to-figma, never in the user's project.
+// Installs the script dependencies once, in ~/.cache/backdraft, never in the user's project.
 const fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
 const { DEPS, launch } = require('./lib.js');

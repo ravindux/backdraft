@@ -1,8 +1,8 @@
-/* ---------- Shared base (html-to-figma). The page itself is built further down, in buildBoards(). ---------- */
+/* ---------- Shared base (Backdraft). The page itself is built further down, in buildBoards(). ---------- */
 // CSS borders take up space and Figma strokes do not, so paddings must include the border ("1 + 11").
 // Keep the syntax to ES2017: Figma's sandbox rejects some newer syntax.
 
-const RUN_KEY = 'html-to-figma-run';
+const RUN_KEY = 'backdraft-run';
 const created = [];      // every node of this run, so a failed run can be removed again
 const createdVars = [];  // same for variables and their collection
 const vars = {};

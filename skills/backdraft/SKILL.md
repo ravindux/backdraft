@@ -1,9 +1,9 @@
 ---
-name: html-to-figma
-description: Rebuild a coded HTML page or prototype as editable Figma frames by writing a local Figma development plugin (manifest.json and code.js) that the user imports in the Figma desktop app. Use when someone wants an HTML page, prototype or website in Figma as real layers with auto layout, components and colour variables, especially without the Figma MCP server or after its call limit is reached. Not for turning Figma designs into code.
+name: backdraft
+description: Backdraft turns HTML into Figma. Rebuild a coded HTML page or prototype as editable Figma frames by writing a local Figma development plugin (manifest.json and code.js) that the user imports in the Figma desktop app. Use when someone wants an HTML page, prototype or website in Figma as real layers with auto layout, components and colour variables, especially without the Figma MCP server or after its call limit is reached. Not for turning Figma designs into code.
 ---
 
-# HTML to Figma
+# Backdraft: HTML to editable Figma frames
 
 You write a Figma plugin for one specific page. The scripts here measure the page in Chrome, add the shared base code and test the result against a strict mock of the Figma API. You write the page itself, so that layers, names and components make sense to a designer.
 
@@ -19,7 +19,7 @@ Needs Node 18 or newer and Google Chrome.
 node SKILL/scripts/setup.js
 ```
 
-This installs four pinned npm packages in `~/.cache/html-to-figma`, never in the user's project. Tell the user before the first install. If Chrome or Node is missing, say so and stop: without measurements the result would be a guess.
+This installs four pinned npm packages in `~/.cache/backdraft`, never in the user's project. Tell the user before the first install. If Chrome or Node is missing, say so and stop: without measurements the result would be a guess.
 
 ## 2. Read the page and choose the frames
 
@@ -79,7 +79,7 @@ The test compares text, line breaks, fonts, colours, positions, boxes, icons and
 
 Fix `page.js`, not the generated `code.js`, and repeat until everything passes. Look at the pictures in the folder that the test prints, at least the full pages and one state each: a check can miss what an eye sees.
 
-Do not hide a real difference with `allow`, `pixels` or `tiles`. Use them only for something Figma cannot do, and mention it at handover. "MOCK: mock lacks …" means the mock does not support that property. Choose another way, or extend the mock strictly according to Figma's typings in `~/.cache/html-to-figma`.
+Do not hide a real difference with `allow`, `pixels` or `tiles`. Use them only for something Figma cannot do, and mention it at handover. "MOCK: mock lacks …" means the mock does not support that property. Choose another way, or extend the mock strictly according to Figma's typings in `~/.cache/backdraft`.
 
 ## 7. Hand over
 

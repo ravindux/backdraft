@@ -1,8 +1,8 @@
 {
-  "name": "html-to-figma",
-  "version": "0.1.0",
+  "name": "backdraft",
+  "version": "0.2.0",
   "description": "Turns a coded HTML page into a Figma development plugin that rebuilds it as editable frames, with auto layout, components and colour variables. Works without the Figma MCP server.",
-  "author": { "name": "html-to-figma contributors" },
+  "author": { "name": "Backdraft contributors" },
   "license": "MIT",
-  "keywords": ["figma", "html", "design", "prototype", "code-to-design"]
+  "keywords": ["html-to-figma", "figma", "html", "design", "prototype", "code-to-design"]
 }

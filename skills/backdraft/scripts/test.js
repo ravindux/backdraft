@@ -224,7 +224,7 @@ async function failedRun(browser, config, props, code, at) {
   const file = path.join(DEPS, 'props.json');
   if (!fs.existsSync(file)) throw new Error('Dependencies are missing. Run setup.js first.');
   const props = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const out = outOption ? path.resolve(outOption) : fs.mkdtempSync(path.join(os.tmpdir(), 'html-to-figma-'));
+  const out = outOption ? path.resolve(outOption) : fs.mkdtempSync(path.join(os.tmpdir(), 'backdraft-'));
   fs.mkdirSync(out, { recursive: true });
   const browser = await launch();
   try {
